@@ -1,0 +1,24 @@
+{
+  "good": {
+    "source": null,
+    "checks": [],
+    "flushed": 0,
+    "verdict": "blocked",
+    "blocked": "rule"
+  },
+  "bad": {
+    "source": "observed",
+    "checks": [
+      {
+        "cycle": 2,
+        "tag": 1,
+        "expected": 21,
+        "actual": 21,
+        "result": "match"
+      }
+    ],
+    "flushed": 0,
+    "verdict": "pass",
+    "blocked": null
+  }
+}

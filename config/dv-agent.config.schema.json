@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dv-agent.local/schema/dv-agent.config.schema.json",
+  "title": "dv-agent 工具链配置",
+  "description": "dv-agent 工具链配置。真源是 skills/dv-toolchain/scripts/dv_tool.py 的 CONFIG_SCHEMA，本文件由 scripts/gen_schema.py 生成。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        },
+        "file_list": {
+          "type": "string"
+        },
+        "make_targets": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "sim.compile",
+              "sim.run",
+              "sim.regression",
+              "sim.wave",
+              "sim.clean"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "simulator": {
+      "type": "string",
+      "enum": [
+        "vcs",
+        "xcelium",
+        "questa",
+        "iverilog"
+      ]
+    },
+    "waveform": {
+      "type": "string",
+      "enum": [
+        "xwave",
+        "xdebug",
+        "wave-mcp",
+        "verdi"
+      ]
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "design": {
+          "type": "string",
+          "enum": [
+            "xtrace",
+            "xdebug"
+          ]
+        },
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "xcov"
+          ]
+        },
+        "log": {
+          "type": "string",
+          "enum": [
+            "builtin",
+            "xloc",
+            "dv_tools"
+          ]
+        },
+        "bit": {
+          "type": "string",
+          "enum": [
+            "xbit"
+          ]
+        },
+        "assertion": {
+          "type": "string",
+          "enum": [
+            "xsva"
+          ]
+        },
+        "eda": {
+          "type": "string",
+          "enum": [
+            "xeda-runner"
+          ]
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workdir": {
+          "type": "string"
+        },
+        "simv": {
+          "type": "string"
+        },
+        "top": {
+          "type": "string"
+        },
+        "test": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "string"
+        },
+        "wave": {
+          "type": "string"
+        },
+        "fsdb": {
+          "type": "string"
+        },
+        "log": {
+          "type": "string"
+        },
+        "log_dir": {
+          "type": "string"
+        },
+        "vdb": {
+          "type": "string"
+        },
+        "sess": {
+          "type": "string"
+        },
+        "dv_tools_dir": {
+          "type": "string"
+        },
+        "dv_tools_config": {
+          "type": "string"
+        }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "servers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "command": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

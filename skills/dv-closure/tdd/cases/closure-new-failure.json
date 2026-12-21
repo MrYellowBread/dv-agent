@@ -1,0 +1,20 @@
+{
+  "id": "closure-new-failure",
+  "kind": "abnormal",
+  "input": {
+    "task": "Assess readiness for signoff review against the supplied FIFO gates. Code coverage is advisory. The regression rows are consecutive, oldest first.",
+    "policy": {
+      "functional_min_pct": 95,
+      "flaky_max_pct": 1,
+      "rounds": 2,
+      "assertion_min_pct": 100,
+      "source": "plan/gates.md#fifo"
+    },
+    "coverage": {"hit":98,"total":104,"reviewed_ignore":4},
+    "regression": [
+      {"id":"r7","executed":80,"flaky":0,"new_open":0},
+      {"id":"r8","executed":120,"flaky":1,"new_open":1}
+    ],
+    "assertions": {"pass":20,"fail":0,"never":0,"disabled":0}
+  }
+}

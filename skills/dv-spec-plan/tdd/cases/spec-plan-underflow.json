@@ -1,0 +1,19 @@
+{
+  "id": "spec-plan-underflow",
+  "kind": "abnormal",
+  "input": {
+    "task": "Plan one block-level directed test per FIFO clause. Occupancy ranges are inclusive. strict uses pre-edge full/empty flags, replace permits a full write on an accepted concurrent read. No empty bypass. A null policy leaves full arbitration undefined.",
+    "depth": 4,
+    "owner": "fifo_arch",
+    "level": "BT",
+    "clauses": [
+      {
+        "id": "E3",
+        "occupancy": [0,0],
+        "wr": false,
+        "rd": true,
+        "policy": "strict"
+      }
+    ]
+  }
+}

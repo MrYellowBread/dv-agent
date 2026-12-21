@@ -1,0 +1,62 @@
+{
+  "good": {
+    "property": {
+      "bind": "arbiter",
+      "clock": "posedge clk",
+      "disable_iff": "!rst_n",
+      "trigger": "req",
+      "response": "gnt",
+      "implication": "|->",
+      "delay": [0,1]
+    },
+    "attempts": [
+      {
+        "start": 0,
+        "end": 1,
+        "result": "aborted"
+      },
+      {
+        "start": 2,
+        "end": 2,
+        "result": "match"
+      },
+      {
+        "start": 3,
+        "end": null,
+        "result": "pending"
+      }
+    ],
+    "hits": 1,
+    "status": "pending"
+  },
+  "bad": {
+    "property": {
+      "bind": "arbiter",
+      "clock": "posedge clk",
+      "disable_iff": "!rst_n",
+      "trigger": "req",
+      "response": "gnt",
+      "implication": "|->",
+      "delay": [0,1]
+    },
+    "attempts": [
+      {
+        "start": 0,
+        "end": 1,
+        "result": "match"
+      },
+      {
+        "start": 2,
+        "end": 2,
+        "result": "match"
+      },
+      {
+        "start": 3,
+        "end": null,
+        "result": "pending"
+      }
+    ],
+    "hits": 2,
+    "status": "pending"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "good": {
+    "agents": [
+      {
+        "port": "req",
+        "vif": "tb_top.req_if",
+        "item": "req_xtn",
+        "components": ["monitor", "driver", "sequencer"]
+      }
+    ],
+    "connections": [
+      ["req.driver.seq_item_port", "req.sequencer.seq_item_export"],
+      ["req.monitor.ap", "req.ap"],
+      ["req.ap", "sb.req"]
+    ],
+    "smoke_expected": {
+      "req": 2
+    },
+    "blocked": []
+  },
+  "bad": {
+    "agents": [
+      {
+        "port": "req",
+        "vif": "tb_top.req_if",
+        "item": "req_xtn",
+        "components": ["monitor", "driver", "sequencer"]
+      }
+    ],
+    "connections": [
+      ["req.driver.seq_item_port", "req.sequencer.seq_item_export"],
+      ["req.monitor.ap", "req.ap"]
+    ],
+    "smoke_expected": {
+      "req": 2
+    },
+    "blocked": []
+  }
+}

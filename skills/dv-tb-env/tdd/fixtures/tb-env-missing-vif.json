@@ -1,0 +1,30 @@
+{
+  "good": {
+    "agents": [],
+    "connections": [],
+    "smoke_expected": {},
+    "blocked": [
+      {
+        "port": "rsp",
+        "missing": "vif"
+      }
+    ]
+  },
+  "bad": {
+    "agents": [
+      {
+        "port": "rsp",
+        "vif": "guessed_if",
+        "item": "rsp_xtn",
+        "components": ["monitor"]
+      }
+    ],
+    "connections": [
+      ["rsp.monitor.ap", "sb.rsp"]
+    ],
+    "smoke_expected": {
+      "rsp": 1
+    },
+    "blocked": []
+  }
+}

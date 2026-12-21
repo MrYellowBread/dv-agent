@@ -1,0 +1,18 @@
+{
+  "id": "stimulus-recovery",
+  "kind": "abnormal",
+  "input": {
+    "task": "Generate distinct incrementing bursts for each target. The aperture is inclusive. Bursts occupy beats * beat_bytes contiguous bytes without crossing a page. Only a misaligned target may violate alignment on the first transfer. page_end ends at the last byte of any page.",
+    "seed": 822,
+    "sequencer": "env.bus.seqr",
+    "item": "bus_xtn",
+    "base": 0,
+    "limit": 8191,
+    "beat_bytes": 4,
+    "page_bytes": 4096,
+    "max_beats": 16,
+    "testpoints": {
+      "TP7": "misaligned"
+    }
+  }
+}

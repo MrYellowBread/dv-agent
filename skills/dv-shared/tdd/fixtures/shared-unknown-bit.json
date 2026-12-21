@@ -1,0 +1,16 @@
+{
+  "good": {
+    "status": "wave_confirmed",
+    "value": "X",
+    "refs": ["overflow.fsdb#full@100ns"],
+    "paths": [".dv-agent/evidence/fifo_overflow/wave.txt"],
+    "followup": null
+  },
+  "bad": {
+    "status": "wave_confirmed",
+    "value": "0",
+    "refs": ["overflow.fsdb#full@100ns"],
+    "paths": [".dv-agent/evidence/fifo_overflow/wave.txt"],
+    "followup": null
+  }
+}

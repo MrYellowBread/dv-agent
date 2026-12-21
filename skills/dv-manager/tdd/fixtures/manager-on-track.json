@@ -1,0 +1,20 @@
+{
+  "good": {
+    "progress_pct": 50,
+    "pass_pct": 50,
+    "spi": 1,
+    "min_slack": 0,
+    "health": "green",
+    "triggers": [],
+    "missing": []
+  },
+  "bad": {
+    "progress_pct": 75,
+    "pass_pct": 66.67,
+    "spi": 1,
+    "min_slack": 0,
+    "health": "green",
+    "triggers": [],
+    "missing": []
+  }
+}

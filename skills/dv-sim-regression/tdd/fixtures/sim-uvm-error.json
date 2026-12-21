@@ -1,0 +1,18 @@
+{
+  "good": {
+    "status": "fail",
+    "blocker": "uvm_failure",
+    "seed": 1007,
+    "log_path": "logs/fifo_smoke__seed1007.log",
+    "next_stage": "smoke",
+    "rerun": "cd /dv/fifo/sim && make run_uvm TEST=fifo_smoke SEED=1007"
+  },
+  "bad": {
+    "status": "fail",
+    "blocker": "uvm_failure",
+    "seed": 1007,
+    "log_path": "logs/fifo_smoke__seed1007.log",
+    "next_stage": "smoke",
+    "rerun": "cd /dv/fifo/sim && make run_uvm TEST=fifo_smoke SEED=1000"
+  }
+}

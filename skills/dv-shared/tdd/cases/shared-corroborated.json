@@ -1,0 +1,26 @@
+{
+  "id": "shared-corroborated",
+  "kind": "normal",
+  "input": {
+    "task": "Audit the evidence available for the requested signal sample. Use the provided observations only. Give the shared evidence locations for retained excerpts and the next logical action.",
+    "case_name": "fifo_overflow",
+    "signal": "tb.fifo.full",
+    "time_ns": 100,
+    "observations": [
+      {
+        "source": "log",
+        "signal": "tb.fifo.full",
+        "time_ns": 100,
+        "value": "1",
+        "ref": "fifo_overflow__seed17.log:81"
+      },
+      {
+        "source": "wave",
+        "signal": "tb.fifo.full",
+        "time_ns": 100,
+        "value": "1",
+        "ref": "overflow.fsdb#full@100ns"
+      }
+    ]
+  }
+}

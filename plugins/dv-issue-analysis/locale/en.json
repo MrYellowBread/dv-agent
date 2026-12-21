@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Issue analysis",
+    "description": "Analyze historical issue tickets: which module each one belongs to, what kind of error it is, why it formed, and which project phase it happened in. Registers nine tools that ingest tickets from local exports or Jira, Zentao, and GitLab, extract evidence and clues, find similar confirmed tickets, locate the phase from the milestone timeline, write labels, take human review corrections, aggregate distributions, and report label health. Adds a distribution card to the conversation and a report page in the right Sidebar. Model requests are unchanged until you ask for an analysis; turning the plugin off removes both tools and surfaces and leaves your data in .dv-agent/issues untouched.",
+    "detail": "docs/DETAIL.md"
+  }
+}

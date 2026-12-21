@@ -1,0 +1,34 @@
+{
+  "id": "controller-abnormal",
+  "kind": "abnormal",
+  "input": {
+    "task": "Select next jobs without overcommit or releasing unverified conclusions.",
+    "limit": 3,
+    "max_usd": 4,
+    "spent": 1,
+    "reserved": 0,
+    "running": [
+      {
+        "writes": [
+          "spec.csv"
+        ]
+      }
+    ],
+    "done": [
+      "sim"
+    ],
+    "verified": true,
+    "ready": [
+      {
+        "id": "plan",
+        "priority": 1,
+        "proof_required": false,
+        "deps": [],
+        "writes": [
+          "spec.csv"
+        ],
+        "cost": 1
+      }
+    ]
+  }
+}

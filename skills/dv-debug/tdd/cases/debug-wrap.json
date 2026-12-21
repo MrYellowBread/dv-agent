@@ -1,0 +1,63 @@
+{
+  "id": "debug-wrap",
+  "kind": "boundary",
+  "input": {
+    "task": "Locate the first mismatch using this zero-latency unsigned 8-bit adder. Add the given constant and wrap modulo 256. Every waveform row records input and output at the same sample. Later errors may be secondary. Only attribute a fault when waveform evidence matches the exact error time.",
+    "run": {
+      "test": "byte_increment",
+      "seed": 219,
+      "revision": "rev-19"
+    },
+    "add": 1,
+    "drivers": {
+      "RTL": "adder.sv:22",
+      "TB": "bus_mon.svh:48",
+      "model": "predict.svh:61"
+    },
+    "log": [
+      {
+        "line": 12,
+        "time_ns": 15,
+        "severity": "WARNING",
+        "signature": "SLOW"
+      },
+      {
+        "line": 31,
+        "time_ns": 20,
+        "severity": "ERROR",
+        "signature": "DATA",
+        "predicted": 256,
+        "observed": 0
+      },
+      {
+        "line": 33,
+        "time_ns": 25,
+        "severity": "ERROR",
+        "signature": "DRAIN",
+        "predicted": 0,
+        "observed": 1
+      }
+    ],
+    "wave": [
+      {
+        "ps": 19000,
+        "input": 0,
+        "out": 1
+      },
+      {
+        "ps": 20000,
+        "input": 255,
+        "out": 0
+      },
+      {
+        "ps": 25000,
+        "input": 0,
+        "out": 1
+      }
+    ],
+    "rerun": {
+      "seed": 219,
+      "signature": "DATA"
+    }
+  }
+}

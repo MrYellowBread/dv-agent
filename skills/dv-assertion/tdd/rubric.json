@@ -1,0 +1,10 @@
+{
+  "agent": "dv-assertion",
+  "metrics": ["Bind to the specified target, clock and reset polarity.", "Equivalent implication and delay encodings must implement the inclusive response window.", "Account for overlapping triggers, reset cancellation and truncated traces.", "Distinguish actual completions, failed attempts and vacuous success."],
+  "output": {
+    "property": "Use {bind,clock,disable_iff,trigger,response,implication,delay}. Copy the signal names. Write disable_iff as !rst_n. implication is |-> or |=> and delay is a [min,max] list of nonnegative integer cycles after the implication offset. Use null when the window is unknown.",
+    "attempts": "List in trigger order of {start,end,result}, with result match, fail, aborted or pending. End is first matching edge, deadline, reset edge or null for pending. Empty when blocked.",
+    "hits": "Count matched attempts only. Use null if blocked.",
+    "status": "blocked for null window, fail for any failure, pending for any incomplete attempt, pass for at least one match, otherwise vacuous. Use this precedence."
+  }
+}

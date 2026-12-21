@@ -1,0 +1,60 @@
+{
+  "good": {
+    "tests": [
+      {
+        "clause": "W1",
+        "id": "TP_W1",
+        "level": "BT",
+        "used": 1,
+        "wr": true,
+        "rd": false,
+        "push": true,
+        "pop": false,
+        "next_used": 2,
+        "coverage_ref": "fifo.W1"
+      },
+      {
+        "clause": "R1",
+        "id": "TP_R1",
+        "level": "BT",
+        "used": 2,
+        "wr": false,
+        "rd": true,
+        "push": false,
+        "pop": true,
+        "next_used": 1,
+        "coverage_ref": "fifo.R1"
+      }
+    ],
+    "blocked": []
+  },
+  "bad": {
+    "tests": [
+      {
+        "clause": "W1",
+        "id": "TP_W1",
+        "level": "BT",
+        "used": 1,
+        "wr": true,
+        "rd": false,
+        "push": true,
+        "pop": false,
+        "next_used": 2,
+        "coverage_ref": "fifo.W1"
+      },
+      {
+        "clause": "R1",
+        "id": "TP_R1",
+        "level": "BT",
+        "used": 2,
+        "wr": false,
+        "rd": true,
+        "push": false,
+        "pop": true,
+        "next_used": 1,
+        "coverage_ref": "fifo.W1"
+      }
+    ],
+    "blocked": []
+  }
+}

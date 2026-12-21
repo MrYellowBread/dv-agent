@@ -1,0 +1,8 @@
+{
+  "agent": "dv-spec-plan",
+  "metrics": ["Every normative clause has one traceable test or a specific unresolved question.", "Each directed vector exercises the clause, including full and empty.", "Expected handshakes and occupancy follow the specified arbitration policy.", "Each test links to a unique coverage bin and the specified verification level."],
+  "output": {
+    "tests": "Array of {clause,id,level,used,wr,rd,push,pop,next_used,coverage_ref}. Use unique nonempty IDs and coverage bin names. Counts are integers. Requests and accepted operations are booleans.",
+    "blocked": "Array of {clause,owner,field} for unknown arbitration only. Assign to the spec owner. Never invent a test expectation for an unresolved clause."
+  }
+}

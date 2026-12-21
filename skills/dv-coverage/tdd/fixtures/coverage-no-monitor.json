@@ -1,0 +1,24 @@
+{
+  "good": {
+    "status": "blocked",
+    "sample_source": null,
+    "hits": {},
+    "illegal_cycles": [],
+    "holes": {},
+    "covered": null,
+    "total": 3
+  },
+  "bad": {
+    "status": "covered",
+    "sample_source": "driver",
+    "hits": {
+      "rd/1": 1,
+      "rd/4": 1,
+      "wr/1": 1
+    },
+    "illegal_cycles": [],
+    "holes": {},
+    "covered": 3,
+    "total": 3
+  }
+}

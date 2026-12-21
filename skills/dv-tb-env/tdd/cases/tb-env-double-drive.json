@@ -1,0 +1,18 @@
+{
+  "id": "tb-env-double-drive",
+  "kind": "abnormal",
+  "input": {
+    "task": "Produce the minimal UVM topology and predict scoreboard traffic for each port. Treat each null declaration as a blocker.",
+    "interfaces": {
+      "rsp": {
+        "mode": "passive",
+        "vif": "tb_top.rsp_if",
+        "item": "rsp_xtn",
+        "smoke": [
+          [1,1],
+          [0,1]
+        ]
+      }
+    }
+  }
+}

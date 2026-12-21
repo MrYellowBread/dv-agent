@@ -1,0 +1,14 @@
+{
+  "agent": "dv-debug",
+  "metrics": ["Preserve the failing run identity and distinguish repeatable failures from unconfirmed observations.", "Isolate the first error by time and log line and correlate the correct wave timestamp.", "Recompute the specification result independently and separate RTL, monitor and expected-model errors.", "Report evidence-backed attribution or request the missing evidence."],
+  "output": {
+    "run": "Copy the original {test,seed,revision}.",
+    "first": "Use {line,time_ns} of the earliest ERROR, breaking ties by line.",
+    "sample_ps": "Time in ps of the matching waveform row or null when absent.",
+    "expected": "Independent specified output byte, null without a matching waveform.",
+    "owner": "RTL if output diverges from the rule, TB if monitor diverges from a correct output, model if only prediction diverges. Use unknown for absent or inconclusive evidence.",
+    "source": "Copy the owner's source location from drivers or null for unknown.",
+    "confidence": "confirmed when rerun matches the original error signature at the same seed and attribution is supported, suspected for a supported observation without that reproduction, otherwise insufficient.",
+    "next_action": "Use capture_wave for missing wave, inspect_log for inconclusive data, replay_seed if suspected, otherwise handoff."
+  }
+}

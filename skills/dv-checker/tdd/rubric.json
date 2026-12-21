@@ -1,0 +1,11 @@
+{
+  "agent": "dv-checker",
+  "metrics": ["Expected values come from the independent arithmetic rule.", "Per-tag FIFO ordering permits cross-tag reordering and repeated tags.", "Reset discards stale predictions. Extra and missing responses are observable.", "Every comparison has cycle, tag, expected, actual and a verdict. Empty runs cannot pass."],
+  "output": {
+    "source": "Set to the supplied specification reference, or null when rule is missing.",
+    "checks": "Chronological list of {cycle,tag,expected,actual,result}. Use match, mismatch, unexpected or missing. Use null for absent values. Report missing responses in request order at end_cycle.",
+    "flushed": "Number of queued predictions discarded by reset.",
+    "verdict": "pass for nonempty all-match trace, fail for any error, blocked when rule is null or no checks are possible. With no rule return checks [] and flushed 0.",
+    "blocked": "Use rule if the specification rule is absent, comparisons for a check-free trace, otherwise null."
+  }
+}

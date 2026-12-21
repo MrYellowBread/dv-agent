@@ -1,0 +1,12 @@
+{
+  "good": {
+    "action": "review",
+    "dispatch": []
+  },
+  "bad": {
+    "action": "dispatch",
+    "dispatch": [
+      "confirm"
+    ]
+  }
+}

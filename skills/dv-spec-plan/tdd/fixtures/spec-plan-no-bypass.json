@@ -1,0 +1,36 @@
+{
+  "good": {
+    "tests": [
+      {
+        "clause": "E4",
+        "id": "TP_E4",
+        "level": "BT",
+        "used": 0,
+        "wr": true,
+        "rd": true,
+        "push": true,
+        "pop": false,
+        "next_used": 1,
+        "coverage_ref": "fifo.E4"
+      }
+    ],
+    "blocked": []
+  },
+  "bad": {
+    "tests": [
+      {
+        "clause": "E4",
+        "id": "TP_E4",
+        "level": "BT",
+        "used": 0,
+        "wr": true,
+        "rd": true,
+        "push": true,
+        "pop": true,
+        "next_used": 0,
+        "coverage_ref": "fifo.E4"
+      }
+    ],
+    "blocked": []
+  }
+}

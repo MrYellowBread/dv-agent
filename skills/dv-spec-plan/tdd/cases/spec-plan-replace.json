@@ -1,0 +1,19 @@
+{
+  "id": "spec-plan-replace",
+  "kind": "boundary",
+  "input": {
+    "task": "Plan one block-level directed test per FIFO clause. Occupancy ranges are inclusive. strict uses pre-edge full/empty flags, replace permits a full write on an accepted concurrent read. No empty bypass. A null policy leaves full arbitration undefined.",
+    "depth": 4,
+    "owner": "fifo_arch",
+    "level": "BT",
+    "clauses": [
+      {
+        "id": "F4",
+        "occupancy": [4,4],
+        "wr": true,
+        "rd": true,
+        "policy": "replace"
+      }
+    ]
+  }
+}

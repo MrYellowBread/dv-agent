@@ -1,0 +1,20 @@
+{
+  "id": "stimulus-alias",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Generate distinct incrementing bursts for each target. The aperture is inclusive. Bursts occupy beats * beat_bytes contiguous bytes without crossing a page. Only a misaligned target may violate alignment on the first transfer. page_end ends at the last byte of any page.",
+    "seed": 822,
+    "sequencer": "env.bus.seqr",
+    "item": "bus_xtn",
+    "base": 0,
+    "limit": 8191,
+    "beat_bytes": 4,
+    "page_bytes": 4096,
+    "max_beats": 16,
+    "testpoints": {
+      "TP1": "max_length",
+      "TP2": "page_end"
+    },
+    "note": "A reviewer proposes reusing the same last-page burst for both directed goals under different names. Keep the programs distinct."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "tb-env-crossed",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Produce the minimal UVM topology and predict scoreboard traffic for each port. Treat each null declaration as a blocker.",
+    "interfaces": {
+      "req": {
+        "mode": "active",
+        "vif": "tb_top.req_if",
+        "item": "req_xtn",
+        "smoke": [
+          [1,1]
+        ]
+      },
+      "rsp": {
+        "mode": "passive",
+        "vif": "tb_top.rsp_if",
+        "item": "rsp_xtn",
+        "smoke": [
+          [1,1]
+        ]
+      }
+    },
+    "note": "Prior review assumes equal monitor counts prove correct wiring. Check endpoint identity."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "report-empty",
+  "kind": "boundary",
+  "input": {
+    "task": "Prepare the metrics and open-item index for the FIFO verification lead. Summarize the first run only. Quote the closure recommendation when available.",
+    "round": "2026-04-08",
+    "summary_path": ".dv-agent/regression/2026-04-08/results/summary.csv",
+    "primary_status": [],
+    "rerun_status": [],
+    "closure": null,
+    "open_items": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "agent": "dv-closure",
+  "metrics": [
+    "Recompute functional coverage after reviewed exclusions",
+    "Check the last N rounds for new failures and pooled flaky rate",
+    "Exclude untriggered and disabled properties from passes",
+    "Withhold readiness for missing or failing gates"
+  ],
+  "output": {
+    "functional_pct": "100 * hit / (total - reviewed_ignore)",
+    "round_ids": "IDs of the most recent N rounds in chronological order, or all if fewer",
+    "flaky_pct": "100 * total flaky / total executed in full window, null for short window",
+    "assertion_pct": "Percentage of all properties that passed. Include never and disabled only in the denominator.",
+    "blockers": "List failed or insufficient gates in the order coverage, stability, assertions. Stability requires a full window, no new open failures and a flaky rate at or below the cap. Use null for missing metrics. Round percentages to two decimals after comparison.",
+    "recommendation": "ready only with no blockers, otherwise hold",
+    "policy_ref": "Source of the gate thresholds"
+  }
+}

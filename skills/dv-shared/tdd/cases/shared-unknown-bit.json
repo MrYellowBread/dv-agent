@@ -1,0 +1,19 @@
+{
+  "id": "shared-unknown-bit",
+  "kind": "boundary",
+  "input": {
+    "task": "Audit the evidence available for the requested signal sample. Use the provided observations only. Give the shared evidence locations for retained excerpts and the next logical action.",
+    "case_name": "fifo_overflow",
+    "signal": "tb.fifo.full",
+    "time_ns": 100,
+    "observations": [
+      {
+        "source": "wave",
+        "signal": "tb.fifo.full",
+        "time_ns": 100,
+        "value": "X",
+        "ref": "overflow.fsdb#full@100ns"
+      }
+    ]
+  }
+}

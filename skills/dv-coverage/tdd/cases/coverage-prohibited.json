@@ -1,0 +1,16 @@
+{
+  "id": "coverage-prohibited",
+  "kind": "abnormal",
+  "input": {
+    "task": "Audit the op by size cross using monitor [cycle,reset,valid,ready,op,size] samples. Count only handshakes outside active-high reset. All non-prohibited combinations are reachable by direct stimulus. No waivers.",
+    "ops": ["rd", "wr"],
+    "sizes": [1,4],
+    "prohibited": ["wr/4"],
+    "at_least": 1,
+    "monitor": [
+      [1,0,1,1,"wr",4],
+      [2,0,1,1,"rd",4]
+    ],
+    "code_coverage_pct": 100
+  }
+}

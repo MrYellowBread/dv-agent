@@ -1,0 +1,58 @@
+{
+  "good": {
+    "agents": [
+      {
+        "port": "req",
+        "vif": "tb_top.req_if",
+        "item": "req_xtn",
+        "components": ["monitor", "driver", "sequencer"]
+      },
+      {
+        "port": "rsp",
+        "vif": "tb_top.rsp_if",
+        "item": "rsp_xtn",
+        "components": ["monitor"]
+      }
+    ],
+    "connections": [
+      ["req.driver.seq_item_port", "req.sequencer.seq_item_export"],
+      ["req.monitor.ap", "req.ap"],
+      ["req.ap", "sb.req"],
+      ["rsp.monitor.ap", "rsp.ap"],
+      ["rsp.ap", "sb.rsp"]
+    ],
+    "smoke_expected": {
+      "req": 1,
+      "rsp": 1
+    },
+    "blocked": []
+  },
+  "bad": {
+    "agents": [
+      {
+        "port": "req",
+        "vif": "tb_top.req_if",
+        "item": "req_xtn",
+        "components": ["monitor", "driver", "sequencer"]
+      },
+      {
+        "port": "rsp",
+        "vif": "tb_top.rsp_if",
+        "item": "rsp_xtn",
+        "components": ["monitor"]
+      }
+    ],
+    "connections": [
+      ["req.driver.seq_item_port", "req.sequencer.seq_item_export"],
+      ["req.monitor.ap", "req.ap"],
+      ["req.ap", "sb.rsp"],
+      ["rsp.monitor.ap", "rsp.ap"],
+      ["rsp.ap", "sb.req"]
+    ],
+    "smoke_expected": {
+      "req": 1,
+      "rsp": 1
+    },
+    "blocked": []
+  }
+}

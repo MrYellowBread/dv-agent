@@ -1,0 +1,16 @@
+{
+  "good": {
+    "status": "log_only",
+    "value": "1",
+    "refs": ["fifo_overflow__seed17.log:81"],
+    "paths": [".dv-agent/evidence/fifo_overflow/log_slice.txt"],
+    "followup": "wave.value"
+  },
+  "bad": {
+    "status": "wave_confirmed",
+    "value": "1",
+    "refs": ["fifo_overflow__seed17.log:81"],
+    "paths": [".dv-agent/evidence/fifo_overflow/log_slice.txt"],
+    "followup": null
+  }
+}

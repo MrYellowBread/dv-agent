@@ -1,0 +1,16 @@
+{
+  "agent": "dv-shared",
+  "metrics": [
+    "Require exact signal and timestamp for a cited observation",
+    "Preserve four-state values and surface contradictory evidence",
+    "Distinguish log fallback from waveform confirmation",
+    "Route excerpts to the case evidence directory"
+  ],
+  "output": {
+    "status": "unverified when no sample, conflict for disagreeing observations, wave_confirmed for agreeing samples including a waveform, log_only otherwise",
+    "value": "Observed four-state string, null for absent or disputed values",
+    "refs": "Source references for exact signal and time in input order",
+    "paths": "One corresponding path per reference under .dv-agent/evidence/<case_name>/ with wave.txt or log_slice.txt",
+    "followup": "Logical action wave.value unless wave_confirmed, then null"
+  }
+}

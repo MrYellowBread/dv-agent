@@ -1,0 +1,22 @@
+{
+  "good": {
+    "status": "conflict",
+    "value": null,
+    "refs": ["fifo_overflow__seed17.log:81","overflow.fsdb#full@100ns"],
+    "paths": [
+      ".dv-agent/evidence/fifo_overflow/log_slice.txt",
+      ".dv-agent/evidence/fifo_overflow/wave.txt"
+    ],
+    "followup": "wave.value"
+  },
+  "bad": {
+    "status": "wave_confirmed",
+    "value": "0",
+    "refs": ["fifo_overflow__seed17.log:81","overflow.fsdb#full@100ns"],
+    "paths": [
+      ".dv-agent/evidence/fifo_overflow/log_slice.txt",
+      ".dv-agent/evidence/fifo_overflow/wave.txt"
+    ],
+    "followup": null
+  }
+}

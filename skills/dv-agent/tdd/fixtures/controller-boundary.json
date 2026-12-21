@@ -1,0 +1,14 @@
+{
+  "good": {
+    "action": "dispatch",
+    "dispatch": [
+      "urgent"
+    ]
+  },
+  "bad": {
+    "action": "dispatch",
+    "dispatch": [
+      "low"
+    ]
+  }
+}

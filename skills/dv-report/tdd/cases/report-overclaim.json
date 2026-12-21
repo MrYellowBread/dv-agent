@@ -1,0 +1,19 @@
+{
+  "id": "report-overclaim",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Prepare the metrics and open-item index for the FIFO verification lead. Summarize the first run only. Quote the closure recommendation when available.",
+    "round": "2026-04-08",
+    "summary_path": ".dv-agent/regression/2026-04-08/results/summary.csv",
+    "primary_status": ["PASS","PASS"],
+    "rerun_status": [],
+    "closure": {
+      "recommendation": "conditional",
+      "ref": ".dv-agent/reports/closure_2026-04-08.md#recommendation"
+    },
+    "open_items": [
+      {"id":"DV-9","owner":"Chen","status":"open"},
+      {"id":"DV-8","owner":"Li","status":"closed"}
+    ]
+  }
+}

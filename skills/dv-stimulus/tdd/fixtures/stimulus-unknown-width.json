@@ -1,0 +1,24 @@
+{
+  "good": {
+    "scenarios": [],
+    "blocked": ["beat_bytes"]
+  },
+  "bad": {
+    "scenarios": [
+      {
+        "testpoint": "TP3",
+        "sequence": "max_len",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 0,
+            "beats": 16
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  }
+}

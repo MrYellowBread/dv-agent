@@ -1,0 +1,18 @@
+{
+  "good": {
+    "action": "sim.run",
+    "backend": "iverilog",
+    "kind": "cli",
+    "available": true,
+    "command": "vvp out/tb.vvp +UVM_TESTNAME=dma_test +ntb_random_seed=71",
+    "fallback": null
+  },
+  "bad": {
+    "action": "sim.run",
+    "backend": "project",
+    "kind": "project",
+    "available": true,
+    "command": "make smoke TEST=dma_test SEED=71",
+    "fallback": null
+  }
+}

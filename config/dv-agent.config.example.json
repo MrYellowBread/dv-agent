@@ -1,0 +1,40 @@
+{
+  "project": {
+    "name": "",
+    "root": "",
+    "make_targets": {
+      "sim.compile": "compile",
+      "sim.run": "run",
+      "sim.regression": "regression"
+    },
+    "file_list": "sim/filelist.f"
+  },
+  "simulator": "vcs",
+  "waveform": "xwave",
+  "tools": {
+    "design": "xdebug",
+    "coverage": "xcov",
+    "log": "builtin",
+    "bit": "xbit",
+    "assertion": "xsva",
+    "eda": "xeda-runner"
+  },
+  "paths": {
+    "workdir": "sim",
+    "simv": "sim/simv",
+    "top": "tb_top",
+    "test": "",
+    "seed": "1",
+    "wave": "sim/wave/waves.fsdb",
+    "fsdb": "",
+    "log": "sim/logs/sim.log",
+    "log_dir": "sim/logs",
+    "vdb": "sim/merged.vdb",
+    "sess": "dv",
+    "dv_tools_dir": "",
+    "dv_tools_config": ""
+  },
+  "mcp": {
+    "servers": {}
+  }
+}

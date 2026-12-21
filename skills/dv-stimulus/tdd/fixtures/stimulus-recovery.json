@@ -1,0 +1,46 @@
+{
+  "good": {
+    "scenarios": [
+      {
+        "testpoint": "TP7",
+        "sequence": "bus_misaligned",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 33,
+            "beats": 2
+          },
+          {
+            "addr": 32,
+            "beats": 2
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "bad": {
+    "scenarios": [
+      {
+        "testpoint": "TP7",
+        "sequence": "bus_misaligned",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 33,
+            "beats": 2
+          },
+          {
+            "addr": 33,
+            "beats": 2
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  }
+}

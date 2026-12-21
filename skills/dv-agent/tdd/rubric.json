@@ -1,0 +1,13 @@
+{
+  "agent": "dv-agent",
+  "metrics": [
+    "valid dispatch",
+    "conflict avoidance",
+    "proof gate",
+    "budget stop"
+  ],
+  "output": {
+    "action": "dispatch, wait for active writers, budget stop, or review blocked tasks",
+    "dispatch": "IDs ordered by ascending priority. Reserve cost, enforce dependency, writer and evidence gates."
+  }
+}

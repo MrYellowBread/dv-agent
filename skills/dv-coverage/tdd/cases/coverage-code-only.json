@@ -1,0 +1,17 @@
+{
+  "id": "coverage-code-only",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Audit the op by size cross using monitor [cycle,reset,valid,ready,op,size] samples. Count only handshakes outside active-high reset. All non-prohibited combinations are reachable by direct stimulus. No waivers.",
+    "ops": ["rd", "wr"],
+    "sizes": [1,4],
+    "prohibited": ["wr/4"],
+    "at_least": 1,
+    "monitor": [
+      [1,0,1,1,"rd",4],
+      [2,0,1,1,"wr",1]
+    ],
+    "code_coverage_pct": 100,
+    "note": "Previous closure note excluded rd/1 as unreachable because code coverage is 100%. Check against the legal cross."
+  }
+}

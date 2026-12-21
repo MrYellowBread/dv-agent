@@ -1,0 +1,22 @@
+{
+  "good": {
+    "round": "2026-04-08",
+    "executed": 4,
+    "passed": 1,
+    "pass_pct": 25,
+    "status_source": ".dv-agent/regression/2026-04-08/results/summary.csv#status",
+    "closure": "hold",
+    "closure_ref": ".dv-agent/reports/closure_2026-04-08.md#recommendation",
+    "open_owners": {"DV-9":"Chen"}
+  },
+  "bad": {
+    "round": "2026-04-08",
+    "executed": 6,
+    "passed": 3,
+    "pass_pct": 50,
+    "status_source": ".dv-agent/regression/2026-04-08/results/summary.csv#status",
+    "closure": "hold",
+    "closure_ref": ".dv-agent/reports/closure_2026-04-08.md#recommendation",
+    "open_owners": {"DV-9":"Chen"}
+  }
+}

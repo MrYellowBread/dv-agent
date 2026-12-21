@@ -1,0 +1,19 @@
+{
+  "id": "assertion-vacuous",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Check each high req for a high gnt in the inclusive latency window. Sample rows [rst_n,req,gnt] at edges starting at 0. Reset cancels outstanding attempts before matching on that edge. One gnt can satisfy multiple requests. Null window means the requirement is incomplete.",
+    "bind": "arbiter",
+    "clock": "posedge clk",
+    "disable_iff": "!rst_n",
+    "trigger": "req",
+    "response": "gnt",
+    "window": [1,3],
+    "samples": [
+      [0,1,0],
+      [1,0,1],
+      [1,0,0]
+    ],
+    "note": "Prior report says zero failures proves the response path was exercised. Check trigger coverage."
+  }
+}

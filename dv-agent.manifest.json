@@ -1,0 +1,522 @@
+{
+  "version": "0.3.1",
+  "description": "dv-agent 芯片验证 agent 的机器可读索引；由 scripts/gen_manifest.py 生成，由 scripts/audit_repo.py 校验。",
+  "config_schema": "config/dv-agent.config.schema.json",
+  "shared_skill": "dv-shared",
+  "router": "dv-agent",
+  "skills": [
+    {
+      "name": "dv-shared",
+      "stage": "shared",
+      "order": 0,
+      "kind": "reference-only",
+      "description": "dv-agent 的共享约定单一真源：工作区目录与文件格式、证据与结论纪律、逻辑动作速查、术语口径。其它 skill 引用这些约定时加载本 skill 获取资源基目录。触发场景：需要确认 .dv-agent/ 目录约定或证据写法；需要确认逻辑动作名称；需要对齐验证层级/覆盖率/seed 等术语口径；skill 之间出现口径冲突要查权威定义。",
+      "resources": [
+        "references/evidence_rules.md",
+        "references/glossary.md",
+        "references/tool_actions.md",
+        "references/workspace_layout.md",
+        "tdd/cases/shared-conflict.json",
+        "tdd/cases/shared-corroborated.json",
+        "tdd/cases/shared-log-only.json",
+        "tdd/cases/shared-unknown-bit.json",
+        "tdd/cases/shared-wrong-sample.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/shared-conflict.json",
+        "tdd/fixtures/shared-corroborated.json",
+        "tdd/fixtures/shared-log-only.json",
+        "tdd/fixtures/shared-unknown-bit.json",
+        "tdd/fixtures/shared-wrong-sample.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ]
+    },
+    {
+      "name": "dv-toolchain",
+      "stage": "infrastructure",
+      "order": 0,
+      "kind": "flow",
+      "description": "解析 dv-agent 工具链配置，把「逻辑动作」映射成当前选定的仿真器（VCS/Xcelium/Questa/iverilog）、波形工具（xwave/xdebug/wave-mcp/verdi）与调试工具（xverif 工具族、dv_tools）的实际命令，并检查后端可用性。触发场景：要跑仿真/查波形/调覆盖/分析日志时不确定该用哪条命令；切换仿真器或波形后端；生成 .mcp.json 配置。",
+      "resources": [
+        "references/config.md",
+        "references/simulators.md",
+        "references/tools.md",
+        "references/waveform.md",
+        "scripts/dv_doctor.py",
+        "scripts/dv_log.py",
+        "scripts/dv_tool.py",
+        "tdd/cases/tool-mcp.json",
+        "tdd/cases/tool-no-makefile.json",
+        "tdd/cases/tool-project.json",
+        "tdd/cases/tool-unregistered.json",
+        "tdd/cases/tool-zero-time.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/tool-mcp.json",
+        "tdd/fixtures/tool-no-makefile.json",
+        "tdd/fixtures/tool-project.json",
+        "tdd/fixtures/tool-unregistered.json",
+        "tdd/fixtures/tool-zero-time.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ]
+    },
+    {
+      "name": "dv-agent",
+      "stage": "entry",
+      "order": 1,
+      "kind": "flow",
+      "description": "芯片验证（DV）主控。用于从规格到测试点、定向发现 RTL 功能缺陷、并发调度验证任务、回归失败复盘、历史问题单分析、跨会话续查、验证收敛和 DV Agent 效果评估。识别当前阶段，按需加载专业 skill。",
+      "resources": [
+        "references/asset_map.md",
+        "references/autonomous_loop.md",
+        "references/bug_hunt.md",
+        "references/concurrency_control.md",
+        "references/document_sources.md",
+        "references/dv_flow_map.md",
+        "references/evaluation.md",
+        "references/issue_management.md",
+        "references/memory_architecture.md",
+        "references/memory_protocol.md",
+        "references/orchestration.md",
+        "references/quality_gates.md",
+        "references/regression_memory.md",
+        "references/resource_budget.md",
+        "references/task_contract.md",
+        "scripts/artifact_merge.py",
+        "scripts/audit.py",
+        "scripts/environment_diff.py",
+        "scripts/error_matcher.py",
+        "scripts/error_store.py",
+        "scripts/gate_manager.py",
+        "scripts/issue_store.py",
+        "scripts/memory_manager.py",
+        "scripts/orchestrate.py",
+        "scripts/project_store.py",
+        "scripts/resource_manager.py",
+        "scripts/scheduler.py",
+        "tdd/benchmark/__init__.py",
+        "tdd/benchmark/corpus.py",
+        "tdd/benchmark/designs.py",
+        "tdd/cases/controller-abnormal.json",
+        "tdd/cases/controller-boundary.json",
+        "tdd/cases/controller-insufficient.json",
+        "tdd/cases/controller-normal.json",
+        "tdd/cases/controller-wrong_conclusion.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/controller-abnormal.json",
+        "tdd/fixtures/controller-boundary.json",
+        "tdd/fixtures/controller-insufficient.json",
+        "tdd/fixtures/controller-normal.json",
+        "tdd/fixtures/controller-wrong_conclusion.json",
+        "tdd/framework/__init__.py",
+        "tdd/framework/evaluation_store.py",
+        "tdd/framework/evaluator.py",
+        "tdd/framework/experiment.py",
+        "tdd/framework/feedback.py",
+        "tdd/framework/gates.py",
+        "tdd/framework/metrics.py",
+        "tdd/framework/report.py",
+        "tdd/framework/runner.py",
+        "tdd/integration/__init__.py",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "routes_to": [
+        "dv-assertion",
+        "dv-checker",
+        "dv-closure",
+        "dv-coverage",
+        "dv-debug",
+        "dv-issue-analysis",
+        "dv-manager",
+        "dv-report",
+        "dv-shared",
+        "dv-sim-regression",
+        "dv-spec-plan",
+        "dv-stimulus",
+        "dv-tb-env",
+        "dv-toolchain"
+      ]
+    },
+    {
+      "name": "dv-spec-plan",
+      "stage": "plan",
+      "order": 2,
+      "kind": "flow",
+      "description": "把规格/需求/寄存器手册转成可执行的验证计划：拆原子功能点、判 ST/IT/BT/UT 层级、建测试点矩阵、映射覆盖点、列风险清单。触发场景：用户说\"帮我写验证计划\"或\"从这个 spec 拆测试点\"；拿到寄存器手册/协议文档要出 testpoint matrix；覆盖率模型上线前要做功能点双向追溯。",
+      "resources": [
+        "references/coverage_mapping.md",
+        "references/feature_extraction.md",
+        "references/testpoint_matrix.md",
+        "tdd/cases/spec-plan-basic.json",
+        "tdd/cases/spec-plan-no-bypass.json",
+        "tdd/cases/spec-plan-replace.json",
+        "tdd/cases/spec-plan-underflow.json",
+        "tdd/cases/spec-plan-unspecified.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/spec-plan-basic.json",
+        "tdd/fixtures/spec-plan-no-bypass.json",
+        "tdd/fixtures/spec-plan-replace.json",
+        "tdd/fixtures/spec-plan-underflow.json",
+        "tdd/fixtures/spec-plan-unspecified.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-agent"
+      ],
+      "downstream": [
+        "dv-tb-env"
+      ]
+    },
+    {
+      "name": "dv-tb-env",
+      "stage": "env",
+      "order": 3,
+      "kind": "flow",
+      "description": "搭建可编译可运行的 UVM 验证环境：定层次与命名规范、建 env/agent/scoreboard 骨架、接 config_db 与 virtual interface、组织 filelist 与 Makefile、跑通冒烟用例。触发场景：用户说\"搭一个 UVM 环境/UVC\"；RTL 与验证计划就绪要落成 tb 目录；环境编译报错、agent 分析端口没接上、冒烟用例跑不起来。",
+      "resources": [
+        "references/agent_patterns.md",
+        "references/makefile.md",
+        "references/uvm_skeleton.md",
+        "tdd/cases/tb-env-crossed.json",
+        "tdd/cases/tb-env-double-drive.json",
+        "tdd/cases/tb-env-loopback.json",
+        "tdd/cases/tb-env-missing-vif.json",
+        "tdd/cases/tb-env-stall.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/tb-env-crossed.json",
+        "tdd/fixtures/tb-env-double-drive.json",
+        "tdd/fixtures/tb-env-loopback.json",
+        "tdd/fixtures/tb-env-missing-vif.json",
+        "tdd/fixtures/tb-env-stall.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-spec-plan"
+      ],
+      "downstream": [
+        "dv-stimulus"
+      ]
+    },
+    {
+      "name": "dv-stimulus",
+      "stage": "stimulus",
+      "order": 4,
+      "kind": "flow",
+      "description": "把测试点矩阵变成可执行的激励与场景库：搭 base→feature→scenario→virtual 的 sequence 层次、选对约束随机化写法、设计边界/错误/压力/复位场景、去重并保证可复现。触发场景：用户说\"写 sequence/场景库/激励\"；测试点矩阵已出但没有对应激励；要给某功能点补随机化或错误注入场景。",
+      "resources": [
+        "references/constraint_patterns.md",
+        "references/scenario_map.md",
+        "references/sequence_patterns.md",
+        "tdd/cases/stimulus-alias.json",
+        "tdd/cases/stimulus-directed.json",
+        "tdd/cases/stimulus-last-byte.json",
+        "tdd/cases/stimulus-recovery.json",
+        "tdd/cases/stimulus-unknown-width.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/stimulus-alias.json",
+        "tdd/fixtures/stimulus-directed.json",
+        "tdd/fixtures/stimulus-last-byte.json",
+        "tdd/fixtures/stimulus-recovery.json",
+        "tdd/fixtures/stimulus-unknown-width.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-tb-env"
+      ],
+      "downstream": [
+        "dv-checker"
+      ]
+    },
+    {
+      "name": "dv-checker",
+      "stage": "checker",
+      "order": 5,
+      "kind": "flow",
+      "description": "检查器与参考模型方法论：拆检查维度、选 scoreboard/参考模型/协议 checker/断言的实现方式、判定期望值来源是否合法、定义事务对齐与误报处理、规范化失败上报。触发场景：用户要求「写个 scoreboard 比对读写数据」；「帮我建这个模块的参考模型/黄金模型」；「checker 报错了怎么判断是 DUT 的 bug 还是 TB 的 bug」；「这个 AXI/APB 接口的 checker 该查哪些点」。",
+      "resources": [
+        "references/protocol_checker.md",
+        "references/reference_model.md",
+        "references/scoreboard_patterns.md",
+        "tdd/cases/checker-bad-data.json",
+        "tdd/cases/checker-no-rule.json",
+        "tdd/cases/checker-reorder.json",
+        "tdd/cases/checker-reset-wrap.json",
+        "tdd/cases/checker-same-tag.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/checker-bad-data.json",
+        "tdd/fixtures/checker-no-rule.json",
+        "tdd/fixtures/checker-reorder.json",
+        "tdd/fixtures/checker-reset-wrap.json",
+        "tdd/fixtures/checker-same-tag.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-stimulus"
+      ],
+      "downstream": [
+        "dv-sim-regression"
+      ]
+    },
+    {
+      "name": "dv-coverage",
+      "stage": "coverage",
+      "order": 6,
+      "kind": "flow",
+      "description": "覆盖率建模与分析方法论：区分功能/代码/断言三层覆盖率，建 covergroup、coverpoint、cross 与 bin 划分，归因未覆盖点（激励不足/模型缺失/真实 bug/不可达/不可激励），控制 cross 维度爆炸与采样闭合。触发场景：用户问「这个模块的覆盖率怎么建模」；「覆盖率涨了为什么还是不敢签核」；「这些没覆盖的 bin 该 ignore 还是该补激励」；「cross 要不要建、建几个维度」。",
+      "resources": [
+        "references/coverage_model_patterns.md",
+        "references/cross_policy.md",
+        "references/hole_analysis.md",
+        "tdd/cases/coverage-code-only.json",
+        "tdd/cases/coverage-cross.json",
+        "tdd/cases/coverage-no-monitor.json",
+        "tdd/cases/coverage-prohibited.json",
+        "tdd/cases/coverage-threshold.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/coverage-code-only.json",
+        "tdd/fixtures/coverage-cross.json",
+        "tdd/fixtures/coverage-no-monitor.json",
+        "tdd/fixtures/coverage-prohibited.json",
+        "tdd/fixtures/coverage-threshold.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-spec-plan"
+      ],
+      "downstream": [
+        "dv-closure"
+      ]
+    },
+    {
+      "name": "dv-assertion",
+      "stage": "assertion",
+      "order": 7,
+      "kind": "flow",
+      "description": "SVA 断言开发方法论：选断言粒度（安全/协议/顺序属性）、正确使用 |-> 与 |=>、##[n:m]、throughout、within、intersect、first_match，处理 disable iff 复位与未知态，用 bind 挂到 DUT 内部并写断言覆盖。触发场景：用户要求「给这个模块加协议断言」；「这条 SVA 是什么意思/写法对不对」；「断言老是误报怎么排查」；「断言怎么统计覆盖率」。",
+      "resources": [
+        "references/assertion_coverage.md",
+        "references/bind_and_reset.md",
+        "references/sva_patterns.md",
+        "tdd/cases/assertion-abort.json",
+        "tdd/cases/assertion-late.json",
+        "tdd/cases/assertion-response.json",
+        "tdd/cases/assertion-unknown-latency.json",
+        "tdd/cases/assertion-vacuous.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/assertion-abort.json",
+        "tdd/fixtures/assertion-late.json",
+        "tdd/fixtures/assertion-response.json",
+        "tdd/fixtures/assertion-unknown-latency.json",
+        "tdd/fixtures/assertion-vacuous.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-spec-plan"
+      ],
+      "downstream": [
+        "dv-sim-regression"
+      ]
+    },
+    {
+      "name": "dv-sim-regression",
+      "stage": "simulation",
+      "order": 8,
+      "kind": "flow",
+      "description": "仿真与回归编排方法论：把「编译→elaborate→冒烟→定向→全量回归」拆成每步都有通过判据的推进链，管理 seed、产物目录、失败分类与 CI 接入。触发场景：用户说「编译不过」「跑一下仿真」「跑一轮回归」「统计回归结果」「失败用例批量重跑」「回归怎么接 CI」；或需要定回归目录结构与 seed 策略。",
+      "resources": [
+        "references/compile_fix.md",
+        "references/eda_runner.md",
+        "references/regression_setup.md",
+        "tdd/cases/sim-clean.json",
+        "tdd/cases/sim-idle.json",
+        "tdd/cases/sim-one-comparison.json",
+        "tdd/cases/sim-seed-drift.json",
+        "tdd/cases/sim-truncated.json",
+        "tdd/cases/sim-uvm-error.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/sim-clean.json",
+        "tdd/fixtures/sim-idle.json",
+        "tdd/fixtures/sim-one-comparison.json",
+        "tdd/fixtures/sim-seed-drift.json",
+        "tdd/fixtures/sim-truncated.json",
+        "tdd/fixtures/sim-uvm-error.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-tb-env"
+      ],
+      "downstream": [
+        "dv-debug"
+      ]
+    },
+    {
+      "name": "dv-debug",
+      "stage": "debug",
+      "order": 9,
+      "kind": "flow",
+      "description": "芯片验证失败调试与波形根因定位。从失败日志出发，经日志 triage、波形取证、信号驱动追踪，定位到具体信号或 RTL 行并给出根因与修复建议。触发场景：用例失败要查原因；UVM_ERROR 报错要定位；波形里数据不对；协议握手不成立；断言触发；回归里某条用例偶发失败。",
+      "resources": [
+        "references/rootcause_patterns.md",
+        "references/triage_playbook.md",
+        "references/wave_forensics.md",
+        "tdd/cases/debug-missing-wave.json",
+        "tdd/cases/debug-monitor.json",
+        "tdd/cases/debug-rtl.json",
+        "tdd/cases/debug-stale-model.json",
+        "tdd/cases/debug-wrap.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/debug-missing-wave.json",
+        "tdd/fixtures/debug-monitor.json",
+        "tdd/fixtures/debug-rtl.json",
+        "tdd/fixtures/debug-stale-model.json",
+        "tdd/fixtures/debug-wrap.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-sim-regression"
+      ],
+      "downstream": [
+        "dv-closure"
+      ]
+    },
+    {
+      "name": "dv-closure",
+      "stage": "closure",
+      "order": 10,
+      "kind": "flow",
+      "description": "验证收敛与签核方法论：用「功能覆盖率 + 回归稳定性 + 断言通过率」三条腿判定收敛，对未收敛项做归因与处置（补激励/补模型/修 bug/标不可达/接受风险），产出签核材料与遗留项登记。触发场景：用户说「覆盖率到了能签核吗」「这几个覆盖点覆盖不上」「这轮回归算稳定吗」「什么时候可以冻结」「出签核材料」；或需要判断遗留问题怎么处理。",
+      "resources": [
+        "references/closure_criteria.md",
+        "references/hole_filling.md",
+        "references/stability.md",
+        "tdd/cases/closure-at-limits.json",
+        "tdd/cases/closure-new-failure.json",
+        "tdd/cases/closure-ready.json",
+        "tdd/cases/closure-short-window.json",
+        "tdd/cases/closure-vacuous.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/closure-at-limits.json",
+        "tdd/fixtures/closure-new-failure.json",
+        "tdd/fixtures/closure-ready.json",
+        "tdd/fixtures/closure-short-window.json",
+        "tdd/fixtures/closure-vacuous.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-coverage"
+      ],
+      "downstream": [
+        "dv-report"
+      ]
+    },
+    {
+      "name": "dv-report",
+      "stage": "report",
+      "order": 11,
+      "kind": "flow",
+      "description": "验证报告与知识沉淀方法论：产出周期回归报告/收敛报告/签核报告三类材料，保证每个数字都能追溯到证据文件，输出遗留问题清单，并把项目经验按规则回灌到各 skill 的 references/。触发场景：用户说「出一份回归报告」「写周报/收敛报告/签核报告」「报告里的数据从哪来」「把这个项目的坑沉淀下来」；或需要把回归汇总自动生成 md。",
+      "resources": [
+        "references/knowledge_capture.md",
+        "references/report_templates.md",
+        "tdd/cases/report-empty.json",
+        "tdd/cases/report-missing-summary.json",
+        "tdd/cases/report-overclaim.json",
+        "tdd/cases/report-rerun.json",
+        "tdd/cases/report-rollup.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/report-empty.json",
+        "tdd/fixtures/report-missing-summary.json",
+        "tdd/fixtures/report-overclaim.json",
+        "tdd/fixtures/report-rerun.json",
+        "tdd/fixtures/report-rollup.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-closure"
+      ],
+      "downstream": [
+        "无"
+      ]
+    },
+    {
+      "name": "dv-issue-analysis",
+      "stage": "analysis",
+      "order": 12,
+      "kind": "flow",
+      "description": "历史问题单批量分析：把一批历史问题单（禅道/Jira/GitLab/本地导出）逐单判定「属于哪个模块、什么错误类型、根因是什么、发生在项目哪个阶段时间点」，并按人工复核结果持续校准分类口径。触发场景：用户说「分析一下历史问题单」「统计这些单子都出在哪些模块」「看看缺陷集中在哪个阶段」「问题单分类」「缺陷根因分布」「做缺陷复盘报告」；或拿到一批问题单导出文件要出模块/类型/根因/阶段四维结论。",
+      "resources": [
+        "references/calibration_and_report.md",
+        "references/ingest_spec.md",
+        "references/labeling_rules.md",
+        "references/phase_dating.md",
+        "references/plugin_usage.md",
+        "references/rootcause_patterns.md",
+        "scripts/issue_tool.py",
+        "tdd/cases/issue-first-hit.json",
+        "tdd/cases/issue-late-filing.json",
+        "tdd/cases/issue-no-review.json",
+        "tdd/cases/issue-overlap.json",
+        "tdd/cases/issue-phase-start.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/issue-first-hit.json",
+        "tdd/fixtures/issue-late-filing.json",
+        "tdd/fixtures/issue-no-review.json",
+        "tdd/fixtures/issue-overlap.json",
+        "tdd/fixtures/issue-phase-start.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-debug"
+      ],
+      "downstream": [
+        "dv-report"
+      ]
+    },
+    {
+      "name": "dv-manager",
+      "stage": "management",
+      "order": 13,
+      "kind": "flow",
+      "description": "验证项目全流程监控与排期：监测回归进度、覆盖率进度与覆盖情况，从测试点分解任务、估算人日、排甘特图，并与里程碑对比判断项目健康度（红黄绿）。触发场景：用户问「回归跑到哪了」「覆盖率涨到多少了、什么时候能收敛」「这周该干什么」「出个排期/甘特图」「这个项目要多少人日」「按测试点估个工作量」「项目进度健康吗」「能不能按时签核」；或需要从项目开始到结束做持续监控。",
+      "resources": [
+        "references/effort_model.md",
+        "references/phase_io_matrix.md",
+        "references/progress_monitoring.md",
+        "references/schedule_and_gantt.md",
+        "references/task_breakdown.md",
+        "scripts/mgr_tool.py",
+        "tdd/cases/manager-behind.json",
+        "tdd/cases/manager-delay-limit.json",
+        "tdd/cases/manager-late.json",
+        "tdd/cases/manager-no-plan-due.json",
+        "tdd/cases/manager-on-track.json",
+        "tdd/evaluator.py",
+        "tdd/fixtures/manager-behind.json",
+        "tdd/fixtures/manager-delay-limit.json",
+        "tdd/fixtures/manager-late.json",
+        "tdd/fixtures/manager-no-plan-due.json",
+        "tdd/fixtures/manager-on-track.json",
+        "tdd/rubric.json",
+        "tdd/run.py"
+      ],
+      "upstream": [
+        "dv-spec-plan"
+      ],
+      "downstream": [
+        "dv-report"
+      ]
+    }
+  ]
+}

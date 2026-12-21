@@ -1,0 +1,28 @@
+{
+  "good": {
+    "property": null,
+    "attempts": [],
+    "hits": null,
+    "status": "blocked"
+  },
+  "bad": {
+    "property": {
+      "bind": "arbiter",
+      "clock": "posedge clk",
+      "disable_iff": "!rst_n",
+      "trigger": "req",
+      "response": "gnt",
+      "implication": "|=>",
+      "delay": [0,0]
+    },
+    "attempts": [
+      {
+        "start": 0,
+        "end": 1,
+        "result": "match"
+      }
+    ],
+    "hits": 1,
+    "status": "pass"
+  }
+}

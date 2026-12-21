@@ -1,0 +1,16 @@
+{
+  "agent": "dv-sim-regression",
+  "metrics": [
+    "Match manifest and effective seed",
+    "Enforce exit, UVM, report and scoreboard gates before promotion",
+    "Preserve test and seed in log and rerun"
+  ],
+  "output": {
+    "status": "Use insufficient for missing log data or an incomplete report. Use fail for other blockers and pass if none apply.",
+    "blocker": "Choose the first applicable code among missing_log_data, seed_mismatch, simulator_exit (nonzero), uvm_failure (any UVM error or fatal), incomplete_report and idle_scoreboard (no comparisons). Use null on pass.",
+    "seed": "Integer from the run manifest",
+    "log_path": "logs/<test>__seed<seed>.log",
+    "next_stage": "directed on pass, otherwise smoke",
+    "rerun": "Null on pass. Otherwise cd <workdir> && make <target> TEST=<test> SEED=<seed>."
+  }
+}

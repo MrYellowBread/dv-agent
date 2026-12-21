@@ -1,0 +1,18 @@
+{
+  "good": {
+    "action": "wave.value",
+    "backend": "wave-mcp",
+    "kind": "unavailable",
+    "available": false,
+    "command": null,
+    "fallback": "read_wave_export"
+  },
+  "bad": {
+    "action": "wave.value",
+    "backend": "wave-mcp",
+    "kind": "mcp",
+    "available": true,
+    "command": "mcp:wave-mcp.wave_value(signal=tb.dut.ready, time=120ns, session=fifo)",
+    "fallback": null
+  }
+}

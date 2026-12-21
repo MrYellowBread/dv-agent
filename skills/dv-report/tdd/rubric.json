@@ -1,0 +1,18 @@
+{
+  "agent": "dv-report",
+  "metrics": [
+    "Reconcile first-run counts and percentage including simulator errors",
+    "Cite the precise artifact and field for metrics",
+    "Preserve the closure recommendation and unresolved owners"
+  ],
+  "output": {
+    "round": "Round identifier as supplied",
+    "executed": "Number of primary status rows, null when absent",
+    "passed": "Primary PASS count or null when absent",
+    "pass_pct": "100 * passed / executed to two decimals or null without denominator",
+    "status_source": "<summary_path>#status when summary exists, otherwise null",
+    "closure": "Verbatim upstream recommendation or null",
+    "closure_ref": "Upstream recommendation reference or null",
+    "open_owners": "Object mapping unresolved issue IDs to owners"
+  }
+}

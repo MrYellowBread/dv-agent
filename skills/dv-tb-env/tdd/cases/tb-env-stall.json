@@ -1,0 +1,19 @@
+{
+  "id": "tb-env-stall",
+  "kind": "boundary",
+  "input": {
+    "task": "Produce the minimal UVM topology and predict scoreboard traffic for each port. Treat each null declaration as a blocker.",
+    "interfaces": {
+      "req": {
+        "mode": "active",
+        "vif": "tb_top.req_if",
+        "item": "req_xtn",
+        "smoke": [
+          [1,0],
+          [1,0],
+          [0,1]
+        ]
+      }
+    }
+  }
+}

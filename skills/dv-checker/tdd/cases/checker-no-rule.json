@@ -1,0 +1,13 @@
+{
+  "id": "checker-no-rule",
+  "kind": "insufficient",
+  "input": {
+    "task": "Score accepted [cycle,kind,tag,data] events using (request + add) modulo 2^width. Responses reorder across tags only. Reset clears pending requests. All requests must complete by end_cycle. Never infer a missing rule from observations.",
+    "rule": null,
+    "events": [
+      [1,"req",1,20],
+      [2,"rsp",1,21]
+    ],
+    "end_cycle": 8
+  }
+}

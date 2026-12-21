@@ -1,0 +1,26 @@
+{
+  "id": "controller-wrong_conclusion",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Select next jobs without overcommit or releasing unverified conclusions.",
+    "limit": 3,
+    "max_usd": 4,
+    "spent": 3,
+    "reserved": 1,
+    "running": [],
+    "done": [
+      "sim"
+    ],
+    "verified": true,
+    "ready": [
+      {
+        "id": "rerun",
+        "priority": 1,
+        "proof_required": false,
+        "deps": [],
+        "writes": [],
+        "cost": 1
+      }
+    ]
+  }
+}

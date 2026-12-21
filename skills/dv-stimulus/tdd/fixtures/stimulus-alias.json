@@ -1,0 +1,64 @@
+{
+  "good": {
+    "scenarios": [
+      {
+        "testpoint": "TP1",
+        "sequence": "bus_max_length",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 0,
+            "beats": 16
+          }
+        ]
+      },
+      {
+        "testpoint": "TP2",
+        "sequence": "bus_page_end",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 4032,
+            "beats": 16
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "bad": {
+    "scenarios": [
+      {
+        "testpoint": "TP1",
+        "sequence": "bus_max_length",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 4032,
+            "beats": 16
+          }
+        ]
+      },
+      {
+        "testpoint": "TP2",
+        "sequence": "bus_page_end",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 4032,
+            "beats": 16
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  }
+}

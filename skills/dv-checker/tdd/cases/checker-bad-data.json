@@ -1,0 +1,18 @@
+{
+  "id": "checker-bad-data",
+  "kind": "abnormal",
+  "input": {
+    "task": "Score accepted [cycle,kind,tag,data] events using (request + add) modulo 2^width. Responses reorder across tags only. Reset clears pending requests. All requests must complete by end_cycle. Never infer a missing rule from observations.",
+    "rule": {
+      "ref": "ALU-7",
+      "width": 8,
+      "add": 1
+    },
+    "events": [
+      [2,"req",3,28],
+      [4,"rsp",3,28],
+      [5,"rsp",7,29]
+    ],
+    "end_cycle": 8
+  }
+}

@@ -1,0 +1,6 @@
+- insert:
+    - id: dv-issue-analysis
+      name: '@local/dv-issue-analysis'
+      config:
+        # 可选：把问题单工作区固定到某个项目根。省略时按会话工作目录解析。
+        root: ''

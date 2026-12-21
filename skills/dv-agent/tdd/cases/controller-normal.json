@@ -1,0 +1,38 @@
+{
+  "id": "controller-normal",
+  "kind": "normal",
+  "input": {
+    "task": "Select next jobs without overcommit or releasing unverified conclusions.",
+    "limit": 3,
+    "max_usd": 4,
+    "spent": 1,
+    "reserved": 0,
+    "running": [],
+    "done": [
+      "sim"
+    ],
+    "verified": true,
+    "ready": [
+      {
+        "id": "debug",
+        "priority": 1,
+        "proof_required": false,
+        "deps": [
+          "sim"
+        ],
+        "writes": [],
+        "cost": 1
+      },
+      {
+        "id": "report",
+        "priority": 1,
+        "proof_required": false,
+        "deps": [
+          "debug"
+        ],
+        "writes": [],
+        "cost": 1
+      }
+    ]
+  }
+}

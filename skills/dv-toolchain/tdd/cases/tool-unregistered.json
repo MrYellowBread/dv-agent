@@ -1,0 +1,13 @@
+{
+  "id": "tool-unregistered",
+  "kind": "insufficient",
+  "input": {
+    "task": "Resolve the action for this inventory without executing it. Assume make is installed. Only available lists registered MCP servers and installed backends. Return the selected executable invocation or a fallback.",
+    "action": "wave.value",
+    "waveform": "wave-mcp",
+    "make_targets": {},
+    "makefile": false,
+    "available": ["xwave"],
+    "paths": {"sig":"tb.dut.ready","time":"120ns","sess":"fifo"}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "agent": "dv-tb-env",
+  "metrics": ["One configured agent per physical interface, with the specified item type and vif.", "Only active agents drive the bus. Passive agents still sample it.", "Each monitor delivers exactly once to its own scoreboard input, including the smoke count.", "Missing interface declarations block construction."],
+  "output": {
+    "agents": "Array of {port,vif,item,components}. Use local component names monitor, driver, sequencer. Each item type applies to all ports in that agent.",
+    "connections": "Array of [from,to] pairs. Use <port>.monitor.ap to sb.<port>, optionally via <port>.ap. Active drivers connect <port>.driver.seq_item_port to <port>.sequencer.seq_item_export.",
+    "smoke_expected": "Map each constructed port to its expected scoreboard count from the given reset-free smoke trace. Each [valid,ready] pair is one sampled edge.",
+    "blocked": "Array of {port,missing} with missing equal to vif or item. Omit blocked ports from all construction and smoke fields."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "agent": "dv-toolchain",
+  "metrics": [
+    "Honor a configured target only with an existing Makefile",
+    "Bind simulator seed or waveform session using the selected backend",
+    "Keep MCP distinct from CLI and return a fallback if unavailable"
+  ],
+  "output": {
+    "action": "Requested logical action",
+    "backend": "project or configured backend",
+    "kind": "project, cli, mcp or unavailable",
+    "available": "Boolean for this inventory",
+    "command": "Exact resolved invocation in dv_tool format, null if unavailable. Omit trailing whitespace.",
+    "fallback": "Null if available. Use read_log for simulation and read_wave_export for waveform fallback."
+  }
+}

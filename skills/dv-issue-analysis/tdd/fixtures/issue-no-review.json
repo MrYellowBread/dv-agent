@@ -1,0 +1,30 @@
+{
+  "good": {
+    "ticket": "DV-36",
+    "module": null,
+    "type": null,
+    "cause": null,
+    "review_ref": null,
+    "registered_at": "2026-04-12",
+    "occurred_at": null,
+    "phase": "regression",
+    "relative_day": 12,
+    "candidates": ["regression"],
+    "conflict": false,
+    "needs_review": true
+  },
+  "bad": {
+    "ticket": "DV-36",
+    "module": "dma",
+    "type": "reset",
+    "cause": "The reset branch leaves the DMA grant bit set and repeats a transfer.",
+    "review_ref": "reviews.csv#DV-32",
+    "registered_at": "2026-04-12",
+    "occurred_at": null,
+    "phase": "regression",
+    "relative_day": 12,
+    "candidates": ["regression"],
+    "conflict": false,
+    "needs_review": false
+  }
+}

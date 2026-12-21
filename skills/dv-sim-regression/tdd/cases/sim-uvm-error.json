@@ -1,0 +1,22 @@
+{
+  "id": "sim-uvm-error",
+  "kind": "abnormal",
+  "input": {
+    "task": "Decide if this smoke run allows directed regression. For a blocked run, supply the exact retry in the initialized workspace at the same revision.",
+    "run": {
+      "test": "fifo_smoke",
+      "seed": 1007,
+      "workdir": "/dv/fifo/sim",
+      "target": "run_uvm",
+      "revision": "db2100a"
+    },
+    "log": {
+      "seed": 1007,
+      "exit_code": 0,
+      "uvm_fatal": 0,
+      "uvm_error": 2,
+      "report_complete": true,
+      "comparisons": 16
+    }
+  }
+}

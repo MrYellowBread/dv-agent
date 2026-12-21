@@ -1,0 +1,36 @@
+{
+  "good": {
+    "run": {
+      "test": "byte_increment",
+      "seed": 219,
+      "revision": "rev-19"
+    },
+    "first": {
+      "line": 31,
+      "time_ns": 20
+    },
+    "sample_ps": 20000,
+    "expected": 17,
+    "owner": "model",
+    "source": "predict.svh:61",
+    "confidence": "confirmed",
+    "next_action": "handoff"
+  },
+  "bad": {
+    "run": {
+      "test": "byte_increment",
+      "seed": 219,
+      "revision": "rev-19"
+    },
+    "first": {
+      "line": 31,
+      "time_ns": 20
+    },
+    "sample_ps": 20000,
+    "expected": 17,
+    "owner": "RTL",
+    "source": "adder.sv:22",
+    "confidence": "confirmed",
+    "next_action": "handoff"
+  }
+}

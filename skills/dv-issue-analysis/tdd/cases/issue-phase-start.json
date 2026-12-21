@@ -1,0 +1,30 @@
+{
+  "id": "issue-phase-start",
+  "kind": "boundary",
+  "input": {
+    "task": "Reconcile one historical DMA issue. Copy only reviewed dimensions for this ticket. Date the earliest linked failure no later than registration. Register conflicting phases for review.",
+    "ticket": "DV-35",
+    "created_at": "2026-04-01",
+    "timeline": [
+      {"phase":"integration","start":"2026-03-01","end":"2026-03-31"},
+      {"phase":"regression","start":"2026-04-01","end":"2026-04-30"}
+    ],
+    "failures": [],
+    "reviewed": [
+      {
+        "ticket": "DV-32",
+        "module": "dma",
+        "type": "reset",
+        "cause": "The reset branch leaves the DMA grant bit set and repeats a transfer.",
+        "ref": "reviews.csv#DV-32"
+      },
+      {
+        "ticket": "DV-35",
+        "module": "dma",
+        "type": "ordering",
+        "cause": "A delayed grant bypasses a stalled write and reorders completion.",
+        "ref": "reviews.csv#DV-35"
+      }
+    ]
+  }
+}

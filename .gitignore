@@ -1,0 +1,21 @@
+# 安装产物与本地状态
+/.dsh/
+/.agents/
+/.claude/
+/.dv-agent/
+/out/
+/.tmp/
+/dist/
+/.acl-recovery/
+/.workbuddy/
+
+# Python
+__pycache__/
+*.pyc
+
+# 编辑器
+.vscode/
+.idea/
+
+# 沙箱探测残留
+/.probe-tmp/

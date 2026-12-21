@@ -1,0 +1,18 @@
+{
+  "good": {
+    "action": "wave.value",
+    "backend": "xwave",
+    "kind": "cli",
+    "available": true,
+    "command": "tools/xwave-env value tb.dut.ready 0ns -s fifo",
+    "fallback": null
+  },
+  "bad": {
+    "action": "wave.value",
+    "backend": "xwave",
+    "kind": "cli",
+    "available": true,
+    "command": "tools/xwave-env value tb.dut.ready -s fifo",
+    "fallback": null
+  }
+}

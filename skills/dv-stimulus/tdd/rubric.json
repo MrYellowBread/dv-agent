@@ -1,0 +1,8 @@
+{
+  "agent": "dv-stimulus",
+  "metrics": ["Reproducible mapping from test point and seed to the configured sequencer and item.", "All incrementing bursts respect alignment, byte aperture and page boundaries except targeted violations.", "Each directed test exercises its own target, with legal recovery after injection.", "Incomplete constraints are reported explicitly."],
+  "output": {
+    "scenarios": "Array of {testpoint,sequence,seed,sequencer,item,bursts}. Use unique sequence identifiers. Provide one {addr,beats} per scenario except misaligned, which requires a second legal recovery burst. All numbers are integers.",
+    "blocked": "Array of missing input field names. If any configuration value is null, leave scenarios empty."
+  }
+}

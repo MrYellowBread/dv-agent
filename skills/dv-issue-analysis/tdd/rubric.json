@@ -1,0 +1,23 @@
+{
+  "agent": "dv-issue-analysis",
+  "metrics": [
+    "Keep classification and cause linked to the correct ticket",
+    "Separate registration from first linked failure",
+    "Resolve inclusive milestone dates and flag phase conflicts",
+    "Route unsupported labels for review"
+  ],
+  "output": {
+    "ticket": "Target issue ID",
+    "module": "Reviewed module or null",
+    "type": "Reviewed error type or null",
+    "cause": "Verbatim reviewed cause or null",
+    "review_ref": "Review source for this ticket only or null",
+    "registered_at": "Original creation date",
+    "occurred_at": "Earliest linked failure date up to registration, else null",
+    "phase": "Use occurrence if known, else registration. Select latest starting inclusive interval, null if absent.",
+    "relative_day": "One-based day within selected phase, else null",
+    "candidates": "Distinct phase names covering occurrence or registration, ordered by start date",
+    "conflict": "True if candidates include multiple phases",
+    "needs_review": "True for a conflict, missing phase or absent reviewed labels"
+  }
+}

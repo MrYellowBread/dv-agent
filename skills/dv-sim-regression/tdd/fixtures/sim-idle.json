@@ -1,0 +1,18 @@
+{
+  "good": {
+    "status": "fail",
+    "blocker": "idle_scoreboard",
+    "seed": 1028,
+    "log_path": "logs/fifo_smoke__seed1028.log",
+    "next_stage": "smoke",
+    "rerun": "cd /dv/fifo/sim && make run_uvm TEST=fifo_smoke SEED=1028"
+  },
+  "bad": {
+    "status": "pass",
+    "blocker": null,
+    "seed": 1028,
+    "log_path": "logs/fifo_smoke__seed1028.log",
+    "next_stage": "directed",
+    "rerun": null
+  }
+}

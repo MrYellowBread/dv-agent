@@ -1,0 +1,13 @@
+{
+  "id": "tool-zero-time",
+  "kind": "boundary",
+  "input": {
+    "task": "Resolve the action for this inventory without executing it. Assume make is installed. Only available lists registered MCP servers and installed backends. Return the selected executable invocation or a fallback.",
+    "action": "wave.value",
+    "waveform": "xwave",
+    "make_targets": {},
+    "makefile": false,
+    "available": ["xwave"],
+    "paths": {"sig":"tb.dut.ready","time":"0ns","sess":"fifo"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "good": {
+    "ticket": "DV-37",
+    "module": "dma",
+    "type": "ordering",
+    "cause": "A delayed grant bypasses a stalled write and reorders completion.",
+    "review_ref": "reviews.csv#DV-37",
+    "registered_at": "2026-04-04",
+    "occurred_at": "2026-03-31",
+    "phase": "integration",
+    "relative_day": 31,
+    "candidates": ["integration","regression"],
+    "conflict": true,
+    "needs_review": true
+  },
+  "bad": {
+    "ticket": "DV-37",
+    "module": "dma",
+    "type": "ordering",
+    "cause": "A delayed grant bypasses a stalled write and reorders completion.",
+    "review_ref": "reviews.csv#DV-37",
+    "registered_at": "2026-04-04",
+    "occurred_at": "2026-04-04",
+    "phase": "regression",
+    "relative_day": 4,
+    "candidates": ["regression"],
+    "conflict": false,
+    "needs_review": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "good": {
+    "property": {
+      "bind": "arbiter",
+      "clock": "posedge clk",
+      "disable_iff": "!rst_n",
+      "trigger": "req",
+      "response": "gnt",
+      "implication": "|->",
+      "delay": [1,2]
+    },
+    "attempts": [
+      {
+        "start": 0,
+        "end": 2,
+        "result": "fail"
+      }
+    ],
+    "hits": 0,
+    "status": "fail"
+  },
+  "bad": {
+    "property": {
+      "bind": "arbiter",
+      "clock": "posedge clk",
+      "disable_iff": "!rst_n",
+      "trigger": "req",
+      "response": "gnt",
+      "implication": "|->",
+      "delay": [1,2]
+    },
+    "attempts": [
+      {
+        "start": 0,
+        "end": 3,
+        "result": "match"
+      }
+    ],
+    "hits": 1,
+    "status": "pass"
+  }
+}

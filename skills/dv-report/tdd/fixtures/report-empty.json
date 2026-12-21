@@ -1,0 +1,22 @@
+{
+  "good": {
+    "round": "2026-04-08",
+    "executed": 0,
+    "passed": 0,
+    "pass_pct": null,
+    "status_source": ".dv-agent/regression/2026-04-08/results/summary.csv#status",
+    "closure": null,
+    "closure_ref": null,
+    "open_owners": {}
+  },
+  "bad": {
+    "round": "2026-04-08",
+    "executed": 0,
+    "passed": 0,
+    "pass_pct": 0,
+    "status_source": ".dv-agent/regression/2026-04-08/results/summary.csv#status",
+    "closure": null,
+    "closure_ref": null,
+    "open_owners": {}
+  }
+}

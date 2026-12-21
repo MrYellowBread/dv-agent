@@ -1,0 +1,46 @@
+{
+  "good": {
+    "source": "ALU-7",
+    "checks": [
+      {
+        "cycle": 3,
+        "tag": 4,
+        "expected": 12,
+        "actual": 23,
+        "result": "mismatch"
+      },
+      {
+        "cycle": 4,
+        "tag": 4,
+        "expected": 23,
+        "actual": 12,
+        "result": "mismatch"
+      }
+    ],
+    "flushed": 0,
+    "verdict": "fail",
+    "blocked": null
+  },
+  "bad": {
+    "source": "ALU-7",
+    "checks": [
+      {
+        "cycle": 3,
+        "tag": 4,
+        "expected": 23,
+        "actual": 23,
+        "result": "match"
+      },
+      {
+        "cycle": 4,
+        "tag": 4,
+        "expected": 12,
+        "actual": 12,
+        "result": "match"
+      }
+    ],
+    "flushed": 0,
+    "verdict": "pass",
+    "blocked": null
+  }
+}

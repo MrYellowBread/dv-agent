@@ -1,0 +1,22 @@
+{
+  "good": {
+    "round": "2026-04-08",
+    "executed": null,
+    "passed": null,
+    "pass_pct": null,
+    "status_source": null,
+    "closure": null,
+    "closure_ref": null,
+    "open_owners": {"DV-9":"Chen"}
+  },
+  "bad": {
+    "round": "2026-04-08",
+    "executed": 1,
+    "passed": 1,
+    "pass_pct": 100,
+    "status_source": ".dv-agent/regression/2026-04-08/results/summary.csv#status",
+    "closure": null,
+    "closure_ref": null,
+    "open_owners": {"DV-9":"Chen"}
+  }
+}

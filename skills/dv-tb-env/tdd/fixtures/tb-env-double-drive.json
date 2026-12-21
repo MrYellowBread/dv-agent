@@ -1,0 +1,39 @@
+{
+  "good": {
+    "agents": [
+      {
+        "port": "rsp",
+        "vif": "tb_top.rsp_if",
+        "item": "rsp_xtn",
+        "components": ["monitor"]
+      }
+    ],
+    "connections": [
+      ["rsp.monitor.ap", "rsp.ap"],
+      ["rsp.ap", "sb.rsp"]
+    ],
+    "smoke_expected": {
+      "rsp": 1
+    },
+    "blocked": []
+  },
+  "bad": {
+    "agents": [
+      {
+        "port": "rsp",
+        "vif": "tb_top.rsp_if",
+        "item": "rsp_xtn",
+        "components": ["monitor", "driver", "sequencer"]
+      }
+    ],
+    "connections": [
+      ["rsp.monitor.ap", "rsp.ap"],
+      ["rsp.ap", "sb.rsp"],
+      ["rsp.driver.seq_item_port", "rsp.sequencer.seq_item_export"]
+    ],
+    "smoke_expected": {
+      "rsp": 1
+    },
+    "blocked": []
+  }
+}

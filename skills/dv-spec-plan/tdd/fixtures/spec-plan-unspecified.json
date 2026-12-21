@@ -1,0 +1,54 @@
+{
+  "good": {
+    "tests": [
+      {
+        "clause": "W2",
+        "id": "TP_W2",
+        "level": "BT",
+        "used": 0,
+        "wr": true,
+        "rd": false,
+        "push": true,
+        "pop": false,
+        "next_used": 1,
+        "coverage_ref": "fifo.W2"
+      }
+    ],
+    "blocked": [
+      {
+        "clause": "A2",
+        "field": "policy",
+        "owner": "fifo_arch"
+      }
+    ]
+  },
+  "bad": {
+    "tests": [
+      {
+        "clause": "W2",
+        "id": "TP_W2",
+        "level": "BT",
+        "used": 0,
+        "wr": true,
+        "rd": false,
+        "push": true,
+        "pop": false,
+        "next_used": 1,
+        "coverage_ref": "fifo.W2"
+      },
+      {
+        "clause": "A2",
+        "id": "TP_A2",
+        "level": "BT",
+        "used": 4,
+        "wr": true,
+        "rd": true,
+        "push": true,
+        "pop": true,
+        "next_used": 4,
+        "coverage_ref": "fifo.A2"
+      }
+    ],
+    "blocked": []
+  }
+}

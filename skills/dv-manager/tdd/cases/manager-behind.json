@@ -1,0 +1,15 @@
+{
+  "id": "manager-behind",
+  "kind": "wrong_conclusion",
+  "input": {
+    "task": "Compute the M5 project status as of 2026-05-20. Every task has one scheduled end date. Use the most negative milestone slack and ignore reruns.",
+    "as_of": "2026-05-20",
+    "policy": {"green_spi":0.9,"amber_spi":0.7,"amber_slack_days":3},
+    "task_status": ["passing","implemented","open","open","open"],
+    "scheduled_ends": ["2026-05-20","2026-05-20","2026-05-20","2026-05-20","2026-05-22"],
+    "slack_days": [3,4],
+    "manifest_count": 8,
+    "primary_status": ["PASS","PASS","FAIL","ERROR"],
+    "rerun_count": 2
+  }
+}

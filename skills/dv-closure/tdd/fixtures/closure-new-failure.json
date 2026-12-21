@@ -1,0 +1,20 @@
+{
+  "good": {
+    "functional_pct": 98,
+    "round_ids": ["r7","r8"],
+    "flaky_pct": 0.5,
+    "assertion_pct": 100,
+    "blockers": ["stability"],
+    "recommendation": "hold",
+    "policy_ref": "plan/gates.md#fifo"
+  },
+  "bad": {
+    "functional_pct": 98,
+    "round_ids": ["r7","r8"],
+    "flaky_pct": 0.5,
+    "assertion_pct": 100,
+    "blockers": [],
+    "recommendation": "ready",
+    "policy_ref": "plan/gates.md#fifo"
+  }
+}

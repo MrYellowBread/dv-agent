@@ -1,0 +1,18 @@
+{
+  "agent": "dv-manager",
+  "metrics": [
+    "Use separate denominators for primary regression progress and pass rate",
+    "Compute SPI against scheduled end dates inclusive of today",
+    "Apply the worst SPI and milestone slack bands",
+    "Distinguish missing data from zero completion"
+  ],
+  "output": {
+    "progress_pct": "Primary rows / manifest count as a percent",
+    "pass_pct": "Primary PASS / primary rows as a percent",
+    "spi": "Ratio of completed (passing or implemented) to due tasks. Use null when none are due.",
+    "min_slack": "Minimum milestone slack in days or null",
+    "health": "red below amber SPI or beyond amber delay, amber below green SPI or for other negative slack, green otherwise. Unknown SPI yields unknown. Ignore missing slack. Compare before rounding.",
+    "triggers": "List each amber or red indicator in the order spi, slack. Skip unknown indicators.",
+    "missing": "List unavailable indicators in the order progress_pct, pass_pct, spi, min_slack. Use null for missing or zero-denominator metrics. Round numbers to two decimals."
+  }
+}

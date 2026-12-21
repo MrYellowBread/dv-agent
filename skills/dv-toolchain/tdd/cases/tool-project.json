@@ -1,0 +1,13 @@
+{
+  "id": "tool-project",
+  "kind": "normal",
+  "input": {
+    "task": "Resolve the action for this inventory without executing it. Assume make is installed. Only available lists registered MCP servers and installed backends. Return the selected executable invocation or a fallback.",
+    "action": "sim.run",
+    "simulator": "iverilog",
+    "make_targets": {"sim.run":"smoke"},
+    "makefile": true,
+    "available": ["iverilog"],
+    "paths": {"simv":"out/tb.vvp","test":"dma_test","seed":71}
+  }
+}

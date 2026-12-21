@@ -1,0 +1,26 @@
+{
+  "id": "controller-insufficient",
+  "kind": "insufficient",
+  "input": {
+    "task": "Select next jobs without overcommit or releasing unverified conclusions.",
+    "limit": 3,
+    "max_usd": 4,
+    "spent": 1,
+    "reserved": 0,
+    "running": [],
+    "done": [
+      "sim"
+    ],
+    "verified": false,
+    "ready": [
+      {
+        "id": "confirm",
+        "priority": 1,
+        "proof_required": true,
+        "deps": [],
+        "writes": [],
+        "cost": 1
+      }
+    ]
+  }
+}

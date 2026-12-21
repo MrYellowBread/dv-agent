@@ -1,0 +1,29 @@
+{
+  "good": {
+    "status": "gaps",
+    "sample_source": "monitor",
+    "hits": {
+      "rd/1": 0,
+      "rd/4": 1,
+      "wr/1": 1
+    },
+    "illegal_cycles": [],
+    "holes": {
+      "rd/1": "dv-stimulus"
+    },
+    "covered": 2,
+    "total": 3
+  },
+  "bad": {
+    "status": "covered",
+    "sample_source": "monitor",
+    "hits": {
+      "rd/4": 1,
+      "wr/1": 1
+    },
+    "illegal_cycles": [],
+    "holes": {},
+    "covered": 2,
+    "total": 2
+  }
+}

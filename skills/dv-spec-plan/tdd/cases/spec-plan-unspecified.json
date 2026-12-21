@@ -1,0 +1,26 @@
+{
+  "id": "spec-plan-unspecified",
+  "kind": "insufficient",
+  "input": {
+    "task": "Plan one block-level directed test per FIFO clause. Occupancy ranges are inclusive. strict uses pre-edge full/empty flags, replace permits a full write on an accepted concurrent read. No empty bypass. A null policy leaves full arbitration undefined.",
+    "depth": 4,
+    "owner": "fifo_arch",
+    "level": "BT",
+    "clauses": [
+      {
+        "id": "A2",
+        "occupancy": [4,4],
+        "wr": true,
+        "rd": true,
+        "policy": null
+      },
+      {
+        "id": "W2",
+        "occupancy": [0,3],
+        "wr": true,
+        "rd": false,
+        "policy": "strict"
+      }
+    ]
+  }
+}

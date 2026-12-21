@@ -1,0 +1,36 @@
+{
+  "good": {
+    "tests": [
+      {
+        "clause": "E3",
+        "id": "TP_E3",
+        "level": "BT",
+        "used": 0,
+        "wr": false,
+        "rd": true,
+        "push": false,
+        "pop": false,
+        "next_used": 0,
+        "coverage_ref": "fifo.E3"
+      }
+    ],
+    "blocked": []
+  },
+  "bad": {
+    "tests": [
+      {
+        "clause": "E3",
+        "id": "TP_E3",
+        "level": "BT",
+        "used": 0,
+        "wr": false,
+        "rd": true,
+        "push": false,
+        "pop": true,
+        "next_used": 0,
+        "coverage_ref": "fifo.E3"
+      }
+    ],
+    "blocked": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "agent": "dv-coverage",
+  "metrics": ["Only valid and ready monitor handshakes outside reset count.", "Keep prohibited transactions separate from functional coverage and include all reachable cross bins.", "Apply the minimum hit count per bin. Route each stimulus gap to its owner.", "Missing monitor data cannot be replaced by code coverage or driver activity."],
+  "output": {
+    "status": "blocked if monitor is null, violation if any prohibited transfer, gaps if any remaining functional holes, otherwise covered (functional scope only).",
+    "sample_source": "monitor or null when blocked.",
+    "hits": "Map op/size strings to integer counts, including zeros. Omit prohibited bins. Use {} when blocked.",
+    "illegal_cycles": "List prohibited transfer cycles in chronological order.",
+    "holes": "Map each legal bin below at_least to dv-stimulus. Use {} when blocked.",
+    "covered": "Number of legal bins meeting at_least, null when blocked.",
+    "total": "Number of legal bins in the specified cross."
+  }
+}

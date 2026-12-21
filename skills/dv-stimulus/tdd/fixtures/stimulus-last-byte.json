@@ -1,0 +1,38 @@
+{
+  "good": {
+    "scenarios": [
+      {
+        "testpoint": "TP9",
+        "sequence": "bus_page_end",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 4080,
+            "beats": 4
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  },
+  "bad": {
+    "scenarios": [
+      {
+        "testpoint": "TP9",
+        "sequence": "bus_page_end",
+        "seed": 822,
+        "sequencer": "env.bus.seqr",
+        "item": "bus_xtn",
+        "bursts": [
+          {
+            "addr": 4084,
+            "beats": 4
+          }
+        ]
+      }
+    ],
+    "blocked": []
+  }
+}

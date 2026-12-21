@@ -1,0 +1,19 @@
+{
+  "id": "assertion-abort",
+  "kind": "boundary",
+  "input": {
+    "task": "Check each high req for a high gnt in the inclusive latency window. Sample rows [rst_n,req,gnt] at edges starting at 0. Reset cancels outstanding attempts before matching on that edge. One gnt can satisfy multiple requests. Null window means the requirement is incomplete.",
+    "bind": "arbiter",
+    "clock": "posedge clk",
+    "disable_iff": "!rst_n",
+    "trigger": "req",
+    "response": "gnt",
+    "window": [0,1],
+    "samples": [
+      [1,1,0],
+      [0,1,1],
+      [1,1,1],
+      [1,1,0]
+    ]
+  }
+}
